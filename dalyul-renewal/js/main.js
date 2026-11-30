@@ -158,10 +158,32 @@ const PHASES = [
   { shadow: -110, lit: 1.0, glow: 1.12 }
 ];
 
+function minutesOf(hm) {
+  const parts = String(hm).split(":");
+  let v = Number(parts[0]) * 60 + Number(parts[1] || 0);
+  if (v < 22 * 60) v += 24 * 60;
+  return v;
+}
+
+/* 표시 시각은 타임라인 단계 사이를 보간합니다.
+   22:00 → 22:05 → 22:10 → 03:00 → 07:00 (라벨과 표시가 어긋나지 않게) */
 function fmtHour(clock) {
-  const total = 22 * 60 + clock * 9 * 60;
-  const h = Math.floor(total / 60) % 24;
-  const m = Math.floor(total % 60);
+  const list = CFG.timeline;
+  const c = clamp(clock, 0, 1);
+  let total = minutesOf(list[list.length - 1].t);
+  for (let i = 0; i < list.length - 1; i++) {
+    const a = list[i];
+    const b = list[i + 1];
+    if (c <= b.phase) {
+      const span = b.phase - a.phase || 1;
+      const f = clamp((c - a.phase) / span, 0, 1);
+      total = minutesOf(a.t) + (minutesOf(b.t) - minutesOf(a.t)) * f;
+      break;
+    }
+  }
+  const rounded = Math.round(total) % (24 * 60);
+  const h = Math.floor(rounded / 60);
+  const m = rounded % 60;
   return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
 }
 
@@ -466,7 +488,7 @@ async function boot() {
   let sceneReady = false;
 
   try {
-    const mod = await import("./scene.js?v=20261130s");
+    const mod = await import("./scene.js?v=20261130t");
     const DalyulScene = mod.DalyulScene;
     const scene = new DalyulScene(canvas, {
       motion: state.motion,
