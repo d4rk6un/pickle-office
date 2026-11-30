@@ -40,8 +40,8 @@ function moonTexture() {
     const y = 60 + rnd() * 392;
     const r = 90 + rnd() * 150;
     const grd = g.createRadialGradient(x, y, 0, x, y, r);
-    grd.addColorStop(0, "rgba(122,132,150,0.13)");
-    grd.addColorStop(0.6, "rgba(122,132,150,0.06)");
+    grd.addColorStop(0, "rgba(112,124,144,0.24)");
+    grd.addColorStop(0.6, "rgba(112,124,144,0.1)");
     grd.addColorStop(1, "rgba(122,132,150,0)");
     g.fillStyle = grd;
     g.beginPath();
@@ -55,7 +55,7 @@ function moonTexture() {
     const y = rnd() * 512;
     const r = 1.2 + Math.pow(rnd(), 2.6) * 16;
     const dark = g.createRadialGradient(x, y, 0, x, y, r);
-    dark.addColorStop(0, "rgba(118,128,146," + (0.05 + rnd() * 0.07).toFixed(3) + ")");
+    dark.addColorStop(0, "rgba(108,120,140," + (0.1 + rnd() * 0.12).toFixed(3) + ")");
     dark.addColorStop(1, "rgba(118,128,146,0)");
     g.fillStyle = dark;
     g.beginPath();
@@ -63,7 +63,7 @@ function moonTexture() {
     g.fill();
 
     const lit = g.createRadialGradient(x - r * 0.25, y - r * 0.25, 0, x - r * 0.25, y - r * 0.25, r * 0.9);
-    lit.addColorStop(0, "rgba(255,255,255," + (0.04 + rnd() * 0.06).toFixed(3) + ")");
+    lit.addColorStop(0, "rgba(255,255,255," + (0.08 + rnd() * 0.1).toFixed(3) + ")");
     lit.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = lit;
     g.beginPath();
@@ -342,7 +342,7 @@ export class DalyulScene {
           vec3 base = texture2D(map, vUv).rgb;
           float key = max(dot(n, normalize(vec3(-0.62, 0.42, 0.66))), 0.0);
           vec3 col = base * (0.16 + 0.84 * limb) * (0.5 + 0.6 * key);
-          col *= 0.56;
+          col *= 0.7;
           col += glow * 0.04 * limb;
           float edge = smoothstep(0.0, 0.28, limb);
           gl_FragColor = vec4(col * (0.35 + 0.65 * edge), 1.0);

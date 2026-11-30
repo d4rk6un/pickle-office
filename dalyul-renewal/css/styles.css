@@ -415,7 +415,7 @@ main { position: relative; z-index: 2; }
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(72% 78% at 16% 52%, rgba(6, 7, 8, 0.78) 0%, rgba(6, 7, 8, 0.4) 46%, rgba(6, 7, 8, 0) 74%);
+  background: radial-gradient(66% 72% at 14% 52%, rgba(6, 7, 8, 0.66) 0%, rgba(6, 7, 8, 0.3) 44%, rgba(6, 7, 8, 0) 70%);
 }
 
 .hero-title {
