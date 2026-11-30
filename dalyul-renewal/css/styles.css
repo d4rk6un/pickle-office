@@ -1224,8 +1224,13 @@ main { position: relative; z-index: 2; }
   .hero-side { display: none; }
   .act-hero { align-items: flex-start; padding-top: calc(var(--head-h) + 11vh); }
   .drag-hint { display: none; }
-  .switcher { width: 100%; justify-content: space-between; }
+  .switcher { width: 100%; justify-content: space-between; margin-top: 0.4rem; }
   .sw { flex: 1; padding: 0.55rem 0.35rem; }
+  .hero-spec, .hero-micro { display: none; }
+  .hero-title { font-size: clamp(2rem, 9.8vw, 2.7rem); margin-bottom: 1rem; }
+  .act-hero::before {
+    background: linear-gradient(to bottom, rgba(6, 7, 8, 0.2) 0%, rgba(6, 7, 8, 0.55) 45%, rgba(6, 7, 8, 0.88) 78%, rgba(6, 7, 8, 0.4) 100%);
+  }
   .facts { gap: 0.8rem; }
   .duo-body { margin-top: -20%; }
   .foot-top { flex-direction: column; align-items: flex-start; }

@@ -624,7 +624,7 @@ export class DalyulScene {
         rotY: 0.12, moon: [3.1, 3.1, -12], moonScale: 0.62, ring: 0.4, ing: 0, dust: 0.6, product: 0
       },
       serum: {
-        cam: [0, 0.05, 6.1], look: [-0.3, 0.02, 0], rig: [-1.55, -0.28, 0.2], rigScale: 0.95,
+        cam: [0, 0.05, 6.1], look: [-0.3, 0.02, 0], rig: [-1.55, -0.05, 0.2], rigScale: 0.94,
         rotY: -0.35, moon: [4.1, 3.0, -11.5], moonScale: 0.5, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       ingredients: {
@@ -632,7 +632,7 @@ export class DalyulScene {
         rotY: -0.2, moon: [-3.8, 2.4, -11.5], moonScale: 0.55, ring: 0.18, ing: 1, dust: 0.45, product: 0.45
       },
       cream: {
-        cam: [0, 0.05, 6.1], look: [0.3, 0.02, 0], rig: [1.55, -0.3, 0.2], rigScale: 0.95,
+        cam: [0, 0.05, 6.1], look: [0.3, 0.02, 0], rig: [1.55, -0.07, 0.2], rigScale: 0.94,
         rotY: 0.38, moon: [-4.1, 3.0, -11.5], moonScale: 0.5, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       texture: {
@@ -651,8 +651,8 @@ export class DalyulScene {
 
     const mobile = {
       hero: {
-        cam: [0, 0.0, 7.0], look: [0, -0.7, 0], rig: [0, -1.15, 0.4], rigScale: 0.82,
-        rotY: -0.4, moon: [-1.0, 3.4, -12], moonScale: 0.55, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
+        cam: [0, 0.05, 7.2], look: [0, -0.6, 0], rig: [0.2, -1.9, 0.5], rigScale: 0.56,
+        rotY: -0.4, moon: [-1.6, 3.0, -11], moonScale: 0.5, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
       },
       ritual: {
         cam: [0, 0.25, 8.4], look: [0, 0.2, -1], rig: [1.8, -0.8, -1.8], rigScale: 0.75,
