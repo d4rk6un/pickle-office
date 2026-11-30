@@ -466,7 +466,7 @@ async function boot() {
   let sceneReady = false;
 
   try {
-    const mod = await import("./scene.js?v=20261130r");
+    const mod = await import("./scene.js?v=20261130s");
     const DalyulScene = mod.DalyulScene;
     const scene = new DalyulScene(canvas, {
       motion: state.motion,
