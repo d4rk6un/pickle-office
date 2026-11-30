@@ -369,7 +369,7 @@ export class DalyulScene {
 
     /* 별 */
     this.stars = new THREE.Group();
-    const starCount = this.mobile ? 900 : 1700;
+    const starCount = this.mobile ? 600 : 1100;
     const positions = new Float32Array(starCount * 3);
     const colors = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
@@ -566,7 +566,7 @@ export class DalyulScene {
     this.ingGroup.add(orbitLine);
 
     /* 미세 먼지 */
-    const dustCount = this.mobile ? 160 : 320;
+    const dustCount = this.mobile ? 100 : 200;
     const dustPos = new Float32Array(dustCount * 3);
     const dustSeed = [];
     for (let i = 0; i < dustCount; i++) {
@@ -1048,9 +1048,13 @@ export class DalyulScene {
     if (this.running) return;
     this.running = true;
     this.clock.start();
-    const loop = () => {
+    let last = 0;
+    const loop = (now) => {
       if (!this.running) return;
       this.frame = requestAnimationFrame(loop);
+      const minGap = this.qualityStep > 0 ? 30 : 0;
+      if (minGap && now - last < minGap) return;
+      last = now;
       this.renderFrame();
     };
     this.frame = requestAnimationFrame(loop);
