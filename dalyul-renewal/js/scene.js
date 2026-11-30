@@ -338,14 +338,14 @@ export class DalyulScene {
         void main() {
           vec3 n = normalize(vN);
           vec3 v = normalize(vV);
-          float limb = pow(max(dot(n, v), 0.0), 0.42);
+          float limb = pow(max(dot(n, v), 0.0), 0.5);
           vec3 base = texture2D(map, vUv).rgb;
-          float key = max(dot(n, normalize(vec3(-0.62, 0.42, 0.66))), 0.0);
-          vec3 col = base * (0.16 + 0.84 * limb) * (0.5 + 0.6 * key);
-          col *= 0.84;
-          col += glow * 0.04 * limb;
-          float edge = smoothstep(0.0, 0.28, limb);
-          gl_FragColor = vec4(col * (0.35 + 0.65 * edge), 1.0);
+          float key = max(dot(n, normalize(vec3(-0.55, 0.5, 0.66))), 0.0);
+          float shade = 0.34 + 0.66 * smoothstep(-0.15, 0.95, key);
+          vec3 col = base * shade * (0.3 + 0.7 * limb);
+          col += glow * (0.05 * limb + 0.22 * pow(1.0 - limb, 3.0));
+          float edge = smoothstep(0.0, 0.2, limb);
+          gl_FragColor = vec4(col * (0.55 + 0.45 * edge), 1.0);
         }
       `
     });
@@ -359,10 +359,10 @@ export class DalyulScene {
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        opacity: 0.5
+        opacity: 0.62
       })
     );
-    glowSprite.scale.setScalar(10.5);
+    glowSprite.scale.setScalar(12);
     glowSprite.position.z = -0.6;
     this.moonRig.add(glowSprite);
     this.moonGlow = glowSprite;
@@ -1141,7 +1141,7 @@ export class DalyulScene {
     this.moonScale = lerp(this.moonScale === undefined ? this.moonScaleTarget : this.moonScale, this.moonScaleTarget, k);
     this.moonRig.scale.setScalar(this.moonScale);
     if (m) this.moonRig.rotation.y += dt * 0.012;
-    this.moonGlow.material.opacity = 0.42 + Math.sin(t * 0.6) * 0.04 * m;
+    this.moonGlow.material.opacity = 0.6 + Math.sin(t * 0.6) * 0.05 * m;
 
     /* 궤도 텍스트 */
     this.ringOpacity = lerp(this.ringOpacity === undefined ? this.ringTarget : this.ringOpacity, this.ringTarget, k);
