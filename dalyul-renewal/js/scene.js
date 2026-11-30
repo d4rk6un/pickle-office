@@ -342,7 +342,7 @@ export class DalyulScene {
           vec3 base = texture2D(map, vUv).rgb;
           float key = max(dot(n, normalize(vec3(-0.62, 0.42, 0.66))), 0.0);
           vec3 col = base * (0.16 + 0.84 * limb) * (0.5 + 0.6 * key);
-          col *= 0.7;
+          col *= 0.84;
           col += glow * 0.04 * limb;
           float edge = smoothstep(0.0, 0.28, limb);
           gl_FragColor = vec4(col * (0.35 + 0.65 * edge), 1.0);
@@ -616,15 +616,15 @@ export class DalyulScene {
     const desktop = {
       hero: {
         cam: [0, 0.12, 6.15], look: [0.5, 0.02, 0], rig: [1.05, -0.04, 0.2], rigScale: 0.95,
-        rotY: -0.42, moon: [-3.7, 2.0, -11], moonScale: 0.85, ring: 1.0, ing: 0, dust: 0.9, product: 1
+        rotY: -0.42, moon: [-1.2, 4.0, -14], moonScale: 0.6, ring: 1.0, ing: 0, dust: 0.9, product: 1
       },
       ritual: {
         cam: [0, 0.22, 7.6], look: [-0.8, 0.2, -1.2], rig: [2.6, -0.7, -1.9], rigScale: 0.8,
-        rotY: 0.12, moon: [-3.4, 1.5, -11], moonScale: 0.95, ring: 0.4, ing: 0, dust: 0.6, product: 0
+        rotY: 0.12, moon: [3.1, 3.1, -12], moonScale: 0.62, ring: 0.4, ing: 0, dust: 0.6, product: 0
       },
       serum: {
         cam: [0, 0.05, 6.1], look: [-0.3, 0.02, 0], rig: [-1.55, -0.28, 0.2], rigScale: 0.95,
-        rotY: -0.35, moon: [3.9, 2.0, -10.6], moonScale: 0.6, ring: 0.28, ing: 0, dust: 0.5, product: 1
+        rotY: -0.35, moon: [4.1, 3.0, -11.5], moonScale: 0.5, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       ingredients: {
         cam: [0, 0.25, 6.9], look: [0, 0.12, 0], rig: [0.6, 0, -0.4], rigScale: 0.55,
@@ -632,7 +632,7 @@ export class DalyulScene {
       },
       cream: {
         cam: [0, 0.05, 6.1], look: [0.3, 0.02, 0], rig: [1.55, -0.3, 0.2], rigScale: 0.95,
-        rotY: 0.38, moon: [-3.9, 2.0, -10.6], moonScale: 0.6, ring: 0.28, ing: 0, dust: 0.5, product: 1
+        rotY: 0.38, moon: [-4.1, 3.0, -11.5], moonScale: 0.5, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       texture: {
         cam: [0, 0.3, 8.6], look: [0, 0.2, 0], rig: [3.4, -0.9, -3.2], rigScale: 0.8,
@@ -651,11 +651,11 @@ export class DalyulScene {
     const mobile = {
       hero: {
         cam: [0, 0.0, 7.0], look: [0, -0.7, 0], rig: [0, -1.15, 0.4], rigScale: 0.82,
-        rotY: -0.4, moon: [-2.4, 2.6, -10], moonScale: 0.65, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
+        rotY: -0.4, moon: [-1.0, 3.4, -12], moonScale: 0.55, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
       },
       ritual: {
         cam: [0, 0.25, 8.4], look: [0, 0.2, -1], rig: [1.8, -0.8, -1.8], rigScale: 0.75,
-        rotY: 0.1, moon: [-1.6, 1.6, -10], moonScale: 0.75, ring: 0.4, ing: 0, dust: 0.55, product: 0
+        rotY: 0.1, moon: [2.2, 2.8, -11], moonScale: 0.55, ring: 0.4, ing: 0, dust: 0.55, product: 0
       },
       serum: {
         cam: [0, 0.1, 6.0], look: [0, 0.05, 0], rig: [0, 0.2, 0.4], rigScale: 1.05,
