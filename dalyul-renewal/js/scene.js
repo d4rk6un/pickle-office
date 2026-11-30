@@ -22,7 +22,7 @@ function makeCanvas(w, h) {
 function moonTexture() {
   const c = makeCanvas(1024, 512);
   const g = c.getContext("2d");
-  g.fillStyle = "#e7ebf3";
+  g.fillStyle = "#d9dde6";
   g.fillRect(0, 0, 1024, 512);
 
   let seed = 8123;
@@ -31,12 +31,12 @@ function moonTexture() {
     return seed / 2147483647;
   };
 
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 11; i++) {
     const x = rnd() * 1024;
     const y = 60 + rnd() * 392;
-    const r = 40 + rnd() * 120;
+    const r = 40 + rnd() * 110;
     const grd = g.createRadialGradient(x, y, 0, x, y, r);
-    grd.addColorStop(0, "rgba(126,138,158,0.26)");
+    grd.addColorStop(0, "rgba(126,138,158,0.16)");
     grd.addColorStop(1, "rgba(126,138,158,0)");
     g.fillStyle = grd;
     g.beginPath();
@@ -44,23 +44,18 @@ function moonTexture() {
     g.fill();
   }
 
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 220; i++) {
     const x = rnd() * 1024;
     const y = rnd() * 512;
-    const r = 1.5 + Math.pow(rnd(), 2.2) * 26;
+    const r = 0.8 + Math.pow(rnd(), 2.4) * 13;
     g.beginPath();
     g.arc(x, y, r, 0, TAU);
-    g.fillStyle = "rgba(150,160,178," + (0.08 + rnd() * 0.16) + ")";
+    g.fillStyle = "rgba(150,160,178," + (0.05 + rnd() * 0.09) + ")";
     g.fill();
     g.beginPath();
-    g.arc(x - r * 0.15, y - r * 0.15, r * 0.82, 0, TAU);
-    g.fillStyle = "rgba(255,255,255," + (0.06 + rnd() * 0.12) + ")";
+    g.arc(x - r * 0.2, y - r * 0.2, r * 0.78, 0, TAU);
+    g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.07) + ")";
     g.fill();
-    g.beginPath();
-    g.arc(x, y, r, Math.PI * 0.7, Math.PI * 1.7);
-    g.strokeStyle = "rgba(96,106,124,0.22)";
-    g.lineWidth = Math.max(0.6, r * 0.08);
-    g.stroke();
   }
 
   const tex = new THREE.CanvasTexture(c);
@@ -158,22 +153,22 @@ function labelTexture(code, name, vol, ink) {
   g.textBaseline = "middle";
   g.fillStyle = ink;
 
-  g.globalAlpha = 0.72;
-  g.font = "500 24px 'JetBrains Mono', monospace";
-  g.fillText(String(code).split("").join("\u2009"), 512, 352);
+  g.globalAlpha = 0.8;
+  g.font = "500 34px 'JetBrains Mono', monospace";
+  g.fillText(String(code).split("").join("\u2009"), 512, 320);
 
   g.globalAlpha = 1;
-  g.font = "300 96px 'Cormorant Garamond', 'Noto Serif KR', serif";
+  g.font = "300 132px 'Cormorant Garamond', 'Noto Serif KR', serif";
   const brand = "DALYUL".split("").join("\u2009");
-  g.fillText(brand, 512, 448);
+  g.fillText(brand, 512, 440);
 
-  g.globalAlpha = 0.92;
-  g.font = "400 32px 'Inter', 'Noto Sans KR', sans-serif";
-  g.fillText(String(name).toUpperCase(), 512, 528);
+  g.globalAlpha = 0.95;
+  g.font = "400 46px 'Inter', 'Noto Sans KR', sans-serif";
+  g.fillText(String(name).toUpperCase(), 512, 545);
 
-  g.globalAlpha = 0.6;
-  g.font = "300 24px 'Inter', sans-serif";
-  g.fillText(vol, 512, 650);
+  g.globalAlpha = 0.7;
+  g.font = "300 34px 'Inter', sans-serif";
+  g.fillText(vol, 512, 680);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -322,8 +317,9 @@ export class DalyulScene {
           float limb = pow(max(dot(n, v), 0.0), 0.42);
           vec3 base = texture2D(map, vUv).rgb;
           float key = max(dot(n, normalize(vec3(-0.62, 0.42, 0.66))), 0.0);
-          vec3 col = base * (0.22 + 0.78 * limb) * (0.58 + 0.62 * key);
-          col += glow * 0.055 * limb;
+          vec3 col = base * (0.16 + 0.84 * limb) * (0.5 + 0.6 * key);
+          col *= 0.56;
+          col += glow * 0.04 * limb;
           float edge = smoothstep(0.0, 0.28, limb);
           gl_FragColor = vec4(col * (0.35 + 0.65 * edge), 1.0);
         }
@@ -388,9 +384,9 @@ export class DalyulScene {
 
     this.ringGroups = [];
     const ringDefs = [
-      { r: 2.28, y: 0.05, tilt: -0.42, text: "DALYUL · THE RHYTHM OF THE MOON", count: 11, speed: 0.055, opacity: 0.6, size: 0.15 },
-      { r: 2.92, y: 0.0, tilt: 0.34, text: "BLACK MOON · WHITE MOON · FULL MOON", count: 10, speed: -0.04, opacity: 0.34, size: 0.13 },
-      { r: 3.46, y: 0.0, tilt: -0.14, text: "22:00 · 22:05 · 22:10 · 03:00 · 07:00", count: 12, speed: 0.028, opacity: 0.24, size: 0.11 }
+      { r: 2.34, y: 0.05, tilt: -0.42, text: "DALYUL · THE RHYTHM OF THE MOON", count: 11, speed: 0.055, opacity: 0.34, size: 0.13 },
+      { r: 3.0, y: 0.0, tilt: 0.34, text: "BLACK MOON · WHITE MOON · FULL MOON", count: 10, speed: -0.04, opacity: 0.18, size: 0.11 },
+      { r: 3.56, y: 0.0, tilt: -0.14, text: "22:00 · 22:05 · 22:10 · 03:00 · 07:00", count: 12, speed: 0.028, opacity: 0.12, size: 0.095 }
     ];
 
     ringDefs.forEach((def, idx) => {
@@ -595,24 +591,24 @@ export class DalyulScene {
   buildShots() {
     const desktop = {
       hero: {
-        cam: [0, 0.12, 6.15], look: [0.5, 0.02, 0], rig: [1.08, -0.04, 0.25], rigScale: 1.0,
-        rotY: -0.42, moon: [-3.0, 1.7, -9.6], moonScale: 1.0, ring: 1.0, ing: 0, dust: 0.9, product: 1
+        cam: [0, 0.12, 6.15], look: [0.5, 0.02, 0], rig: [1.05, -0.04, 0.2], rigScale: 0.95,
+        rotY: -0.42, moon: [-3.7, 2.0, -11], moonScale: 0.85, ring: 1.0, ing: 0, dust: 0.9, product: 1
       },
       ritual: {
         cam: [0, 0.22, 7.6], look: [-0.8, 0.2, -1.2], rig: [2.6, -0.7, -1.9], rigScale: 0.8,
-        rotY: 0.12, moon: [-1.5, 0.35, -7.4], moonScale: 1.5, ring: 0.4, ing: 0, dust: 0.6, product: 0.45
+        rotY: 0.12, moon: [-3.4, 1.5, -11], moonScale: 0.95, ring: 0.4, ing: 0, dust: 0.6, product: 0
       },
       serum: {
-        cam: [0, 0.1, 5.0], look: [-0.35, 0.03, 0], rig: [-1.45, 0, 0.35], rigScale: 1.12,
-        rotY: -0.35, moon: [3.6, 1.6, -9.4], moonScale: 0.8, ring: 0.28, ing: 0, dust: 0.5, product: 1
+        cam: [0, 0.05, 6.1], look: [-0.3, 0.02, 0], rig: [-1.55, -0.28, 0.2], rigScale: 0.95,
+        rotY: -0.35, moon: [3.9, 2.0, -10.6], moonScale: 0.6, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       ingredients: {
         cam: [0, 0.25, 6.9], look: [0, 0.12, 0], rig: [0.6, 0, -0.4], rigScale: 0.55,
-        rotY: -0.2, moon: [-3.6, 2.3, -11], moonScale: 0.7, ring: 0.18, ing: 1, dust: 0.45, product: 0.45
+        rotY: -0.2, moon: [-3.8, 2.4, -11.5], moonScale: 0.55, ring: 0.18, ing: 1, dust: 0.45, product: 0.45
       },
       cream: {
-        cam: [0, 0.1, 5.0], look: [0.35, 0.02, 0], rig: [1.45, -0.02, 0.35], rigScale: 1.12,
-        rotY: 0.38, moon: [-3.6, 1.6, -9.4], moonScale: 0.8, ring: 0.28, ing: 0, dust: 0.5, product: 1
+        cam: [0, 0.05, 6.1], look: [0.3, 0.02, 0], rig: [1.55, -0.3, 0.2], rigScale: 0.95,
+        rotY: 0.38, moon: [-3.9, 2.0, -10.6], moonScale: 0.6, ring: 0.28, ing: 0, dust: 0.5, product: 1
       },
       texture: {
         cam: [0, 0.3, 8.6], look: [0, 0.2, 0], rig: [3.4, -0.9, -3.2], rigScale: 0.8,
@@ -620,26 +616,26 @@ export class DalyulScene {
       },
       dual: {
         cam: [0, 0.1, 5.5], look: [0, 0, 0], rig: [0, -0.02, 0.5], rigScale: 1.0,
-        rotY: -0.12, moon: [-0.4, 2.1, -10], moonScale: 0.95, ring: 0.25, ing: 0, dust: 0.5, product: 1
+        rotY: -0.12, moon: [-0.4, 2.3, -10.5], moonScale: 0.7, ring: 0.25, ing: 0, dust: 0.5, product: 1
       },
       close: {
         cam: [0, 0.32, 8.4], look: [0, 0.15, 0], rig: [3.6, -0.9, -3.4], rigScale: 0.8,
-        rotY: 0.25, moon: [-0.5, -0.3, -6.4], moonScale: 1.5, ring: 0.1, ing: 0, dust: 0.4, product: 0.18
+        rotY: 0.25, moon: [-0.6, -0.2, -7.2], moonScale: 1.15, ring: 0.1, ing: 0, dust: 0.4, product: 0.18
       }
     };
 
     const mobile = {
       hero: {
         cam: [0, 0.0, 7.0], look: [0, -0.7, 0], rig: [0, -1.15, 0.4], rigScale: 0.82,
-        rotY: -0.4, moon: [-2.2, 2.3, -9], moonScale: 0.9, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
+        rotY: -0.4, moon: [-2.4, 2.6, -10], moonScale: 0.65, ring: 0.8, ing: 0, dust: 0.7, product: 0.95
       },
       ritual: {
         cam: [0, 0.25, 8.4], look: [0, 0.2, -1], rig: [1.8, -0.8, -1.8], rigScale: 0.75,
-        rotY: 0.1, moon: [-1.2, 0.5, -7.4], moonScale: 1.2, ring: 0.4, ing: 0, dust: 0.55, product: 0.4
+        rotY: 0.1, moon: [-1.6, 1.6, -10], moonScale: 0.75, ring: 0.4, ing: 0, dust: 0.55, product: 0
       },
       serum: {
         cam: [0, 0.1, 6.0], look: [0, 0.05, 0], rig: [0, 0.2, 0.4], rigScale: 1.05,
-        rotY: -0.3, moon: [2.8, 2.2, -9.4], moonScale: 0.75, ring: 0.25, ing: 0, dust: 0.45, product: 1
+        rotY: -0.3, moon: [2.8, 2.2, -10.4], moonScale: 0.55, ring: 0.25, ing: 0, dust: 0.45, product: 1
       },
       ingredients: {
         cam: [0, 0.3, 7.8], look: [0, 0.1, 0], rig: [0, 0.45, -0.6], rigScale: 0.5,
@@ -647,7 +643,7 @@ export class DalyulScene {
       },
       cream: {
         cam: [0, 0.1, 6.0], look: [0, 0.05, 0], rig: [0, 0.2, 0.4], rigScale: 1.05,
-        rotY: 0.35, moon: [-2.6, 2.2, -9.4], moonScale: 0.75, ring: 0.25, ing: 0, dust: 0.45, product: 1
+        rotY: 0.35, moon: [-2.6, 2.2, -10.4], moonScale: 0.55, ring: 0.25, ing: 0, dust: 0.45, product: 1
       },
       texture: {
         cam: [0, 0.3, 8.6], look: [0, 0.2, 0], rig: [3.4, -0.8, -3.2], rigScale: 0.8,
