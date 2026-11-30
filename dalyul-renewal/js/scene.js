@@ -601,6 +601,8 @@ export class DalyulScene {
     this.ndc = new THREE.Vector2();
 
     this.clock = new THREE.Clock();
+    this.frameTimes = [];
+    this.qualityStep = 0;
     this.resize();
     this.bind();
     this.setProduct("serum", true);
@@ -989,6 +991,12 @@ export class DalyulScene {
     this.onResize = () => this.resize();
     window.addEventListener("resize", this.onResize, { passive: true });
 
+    this.onVisibility = () => {
+      if (document.hidden) this.stop();
+      else this.start();
+    };
+    document.addEventListener("visibilitychange", this.onVisibility);
+
     this.canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
       this.stop();
@@ -1003,6 +1011,7 @@ export class DalyulScene {
     this.mobile = w < 860;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(this.pixelRatio * (this.renderScale || 1));
     this.renderer.setSize(w, h, false);
 
     /* 모바일/데스크톱 샷이 다르므로 현재 섹션 샷을 다시 적용 */
@@ -1018,6 +1027,20 @@ export class DalyulScene {
       this.moonScaleTarget = s.moonScale;
     }
     if (!this.running) this.renderFrame(0);
+  }
+
+  /* 프레임이 무거우면 해상도를 낮춰 부드러움을 지킵니다 */
+  watchPerformance(dt) {
+    if (!this.motion || this.qualityStep > 1) return;
+    this.frameTimes.push(dt);
+    if (this.frameTimes.length < 70) return;
+    const avg = this.frameTimes.reduce((a, b) => a + b, 0) / this.frameTimes.length;
+    this.frameTimes = [];
+    if (avg > 0.045 && this.renderScale > 0.7) {
+      this.renderScale = this.qualityStep === 0 ? 0.78 : 0.62;
+      this.qualityStep += 1;
+      this.resize();
+    }
   }
 
   start() {
@@ -1229,11 +1252,13 @@ export class DalyulScene {
     this.ambient.intensity = 0.5 + Math.sin(t * 0.4) * 0.04 * m;
 
     this.renderer.render(this.scene, this.camera);
+    if (dtFixed === undefined) this.watchPerformance(dt);
   }
 
   dispose() {
     this.stop();
     window.removeEventListener("resize", this.onResize);
+    document.removeEventListener("visibilitychange", this.onVisibility);
     if (this.renderer) this.renderer.dispose();
   }
 }
