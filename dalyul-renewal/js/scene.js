@@ -476,7 +476,7 @@ export class DalyulScene {
       bodyRadius: 0.62,
       bodyHeight: 1.5,
       sphereRadius: 0.55,
-      bodyColor: 0xf2f3f1,
+      bodyColor: 0xedeeea,
       glass: false,
       ink: "rgba(20,22,26,0.88)",
       code: this.opts.creamCode || "DALYUL CREAM 02",
@@ -504,6 +504,7 @@ export class DalyulScene {
       })
     );
     this.droplet.visible = false;
+    this.droplet.material.userData.decal = true;
     this.droplet.position.set(0, 0.92, 0.1);
     this.serum.add(this.droplet);
 
@@ -787,6 +788,7 @@ export class DalyulScene {
       opacity: 0.96,
       toneMapped: false
     });
+    labelMat.userData.decal = true;
     const radius = r + 0.008;
     const labelHeight = Math.min(0.82, h * 0.52);
     const label = new THREE.Mesh(
@@ -806,6 +808,7 @@ export class DalyulScene {
         toneMapped: false
       })
     );
+    labelBack.material.userData.decal = true;
     labelBack.position.y = -h * 0.04;
     group.add(labelBack);
 
@@ -896,7 +899,7 @@ export class DalyulScene {
 
     /* 라이팅 톤: 블랙 문 / 화이트 문 / 이클립스 */
     const tone = mode === "cream"
-      ? { key: 0xfff4e8, rim: 0x8fb4e0, moon: 0xf0f3ff, exp: 1.05 }
+      ? { key: 0xfff4e8, rim: 0x8fb4e0, moon: 0xf0f3ff, exp: 1.0 }
       : mode === "duo"
         ? { key: 0xe6d6ff, rim: 0xff5a1e, moon: 0xc9d4ff, exp: 0.98 }
         : { key: 0xdce7ff, rim: 0xf4e8d6, moon: 0xbcd0ff, exp: 0.95 };
@@ -1106,24 +1109,26 @@ export class DalyulScene {
     /* 제품 투명도 (섹션에 따라 약하게) */
     const opTarget = this.productTarget;
     this.productOpacity = lerp(this.productOpacity === undefined ? opTarget : this.productOpacity, opTarget, k);
-    this.serum.traverse((o) => {
-      if (o.isMesh && o.material && "opacity" in o.material) {
-        const base = o.userData.baseOpacity === undefined ? (o.material.opacity === undefined ? 1 : o.material.opacity) : o.userData.baseOpacity;
-        o.userData.baseOpacity = base;
-        o.material.transparent = true;
-        o.material.opacity = base * this.productOpacity;
-        o.material.depthWrite = this.productOpacity > 0.85;
-      }
-    });
-    this.cream.traverse((o) => {
-      if (o.isMesh && o.material && "opacity" in o.material) {
-        const base = o.userData.baseOpacity === undefined ? (o.material.opacity === undefined ? 1 : o.material.opacity) : o.userData.baseOpacity;
-        o.userData.baseOpacity = base;
-        o.material.transparent = true;
-        o.material.opacity = base * this.productOpacity;
-        o.material.depthWrite = this.productOpacity > 0.85;
-      }
-    });
+    const applyOpacity = (group) => {
+      group.traverse((o) => {
+        if (!o.isMesh || !o.material) return;
+        const mat = o.material;
+        if (mat.userData && mat.userData.decal) return;
+        if (o.userData.baseOpacity === undefined) {
+          o.userData.baseOpacity = mat.opacity === undefined ? 1 : mat.opacity;
+        }
+        const value = o.userData.baseOpacity * this.productOpacity;
+        if (mat.opacity !== value) mat.opacity = value;
+        const wantTransparent = value < 0.985;
+        if (mat.transparent !== wantTransparent) {
+          mat.transparent = wantTransparent;
+          mat.needsUpdate = true;
+        }
+        mat.depthWrite = !wantTransparent;
+      });
+    };
+    applyOpacity(this.serum);
+    applyOpacity(this.cream);
     if (this.shadow) this.shadow.material.opacity = 0.75 * this.productOpacity;
 
     /* 달 */
