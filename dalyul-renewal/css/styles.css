@@ -560,24 +560,41 @@ main { position: relative; z-index: 2; }
 /* ---------- ACT 2 ritual ---------- */
 
 .act-ritual {
-  padding: clamp(5rem, 12vh, 8rem) var(--pad) 0;
-  background: linear-gradient(to bottom, rgba(6, 7, 8, 0.1) 0%, rgba(6, 7, 8, 0.45) 40%, rgba(6, 7, 8, 0.95) 100%);
+  position: relative;
+  padding: 0 var(--pad);
+  background: linear-gradient(to bottom, rgba(6, 7, 8, 0.1) 0%, rgba(6, 7, 8, 0.45) 30%, rgba(6, 7, 8, 0.95) 100%);
+}
+
+/* 밤의 시계가 흐르는 동안 고정되는 무대 */
+.ritual-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--head-h) + 2vh) 0 4vh;
+  z-index: 1;
+}
+.ritual-inner { width: 100%; max-width: 1220px; margin: 0 auto; }
+.ritual-hold { height: 150vh; pointer-events: none; }
+.ritual-pin .sec-head { margin-bottom: clamp(1.2rem, 3.5vh, 2.2rem); }
+
+.act-story {
+  padding: clamp(3rem, 8vh, 6rem) var(--pad) 0;
+  background: var(--umbra);
 }
 
 .sec-head { position: relative; z-index: 2; max-width: 1220px; margin: 0 auto clamp(2.6rem, 7vh, 4.5rem); }
 .sec-head.tight { margin-bottom: 2rem; }
 
 .ritual-grid {
-  max-width: 1220px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: start;
-  padding-bottom: clamp(3rem, 8vh, 6rem);
 }
 
-.phase-col { display: grid; justify-items: center; gap: 1.6rem; position: sticky; top: calc(var(--head-h) + 3vh); }
+.phase-col { display: grid; justify-items: center; gap: 1.4rem; }
 
 .phase {
   position: relative;
@@ -653,7 +670,7 @@ main { position: relative; z-index: 2; }
 .step.on time { color: var(--accent); }
 .step.on span { color: var(--bone); }
 
-.ritual-col { display: grid; gap: clamp(2.5rem, 7vh, 4.5rem); }
+.ritual-col { display: grid; gap: clamp(2rem, 5vh, 3rem); align-content: center; }
 
 .rhythm-card { display: grid; gap: 0.5rem; min-height: 7rem; align-content: start; }
 .rc-time {
@@ -672,7 +689,7 @@ main { position: relative; z-index: 2; }
 }
 .rc-desc { font-size: 0.84rem; color: #a6acb6; line-height: 1.85; word-break: keep-all; }
 
-.story-block { border-top: 1px solid var(--line); padding-top: clamp(2rem, 5vh, 3rem); display: grid; gap: 1.1rem; }
+.story-block { max-width: 1220px; margin: 0 auto; padding: clamp(2rem, 6vh, 4rem) 0 clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--line); display: grid; gap: 1.1rem; }
 .story-quote {
   font-family: var(--serif);
   font-weight: 200;
@@ -702,6 +719,8 @@ main { position: relative; z-index: 2; }
 
 .marquee {
   position: relative;
+  margin: 0;
+  max-width: none;
   padding: 1.5rem 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);

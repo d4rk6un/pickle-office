@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@200;300;400;500&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261130g">
+<link rel="stylesheet" href="css/styles.css?v=20261130h">
 <script type="importmap">
 {
   "imports": {
@@ -138,43 +138,52 @@ window.addEventListener('unhandledrejection', function (e) {
 
   <!-- ============ ACT 2 · 밤의 아홉 시간 ============ -->
   <section class="act act-ritual" id="act2" data-stage="ritual">
-    <header class="sec-head">
-      <p class="eyebrow reveal"><span data-i18n="act2.eyebrow">THE NINE HOURS</span></p>
-      <h2 class="h2 kinetic reveal" data-i18n="act2.title">밤의 아홉 시간</h2>
-      <p class="body wide reveal" data-i18n="act2.sub">22:00 달이 뜨고, 03:00 가장 깊은 밤, 07:00 만월의 아침. 피부는 그 사이에 조용히 다음 날을 준비합니다.</p>
-    </header>
+    <div class="ritual-pin">
+      <div class="ritual-inner">
+        <header class="sec-head">
+          <p class="eyebrow reveal"><span data-i18n="act2.eyebrow">THE NINE HOURS</span></p>
+          <h2 class="h2 kinetic reveal" data-i18n="act2.title">밤의 아홉 시간</h2>
+          <p class="body wide reveal" data-i18n="act2.sub">22:00 달이 뜨고, 03:00 가장 깊은 밤, 07:00 만월의 아침. 피부는 그 사이에 조용히 다음 날을 준비합니다.</p>
+        </header>
 
-    <div class="ritual-grid">
-      <div class="phase-col">
-        <div class="phase" id="phase" aria-hidden="true"><span class="phase-lit"></span><span class="phase-shadow"></span></div>
-        <p class="phase-label"><span id="clockBig">22:00</span><small data-i18n="act2.clocknote">지금의 밤</small></p>
-        <ol class="track" id="track">
-          <li><button type="button" class="step on" data-step="0"><time>22:00</time><span data-i18n="act2.s0">달이 뜨는 시간</span></button></li>
-          <li><button type="button" class="step" data-step="1"><time>22:05</time><span data-i18n="act2.s1">달빛 세럼</span></button></li>
-          <li><button type="button" class="step" data-step="2"><time>22:10</time><span data-i18n="act2.s2">은하수 크림</span></button></li>
-          <li><button type="button" class="step" data-step="3"><time>03:00</time><span data-i18n="act2.s3">가장 깊은 밤</span></button></li>
-          <li><button type="button" class="step" data-step="4"><time>07:00</time><span data-i18n="act2.s4">만월의 아침</span></button></li>
-        </ol>
-      </div>
+        <div class="ritual-grid">
+          <div class="phase-col">
+            <div class="phase" id="phase" aria-hidden="true"><span class="phase-lit"></span><span class="phase-shadow"></span></div>
+            <p class="phase-label"><span id="clockBig">22:00</span><small data-i18n="act2.clocknote">지금의 밤</small></p>
+            <ol class="track" id="track">
+              <li><button type="button" class="step on" data-step="0"><time>22:00</time><span data-i18n="act2.s0">달이 뜨는 시간</span></button></li>
+              <li><button type="button" class="step" data-step="1"><time>22:05</time><span data-i18n="act2.s1">달빛 세럼</span></button></li>
+              <li><button type="button" class="step" data-step="2"><time>22:10</time><span data-i18n="act2.s2">은하수 크림</span></button></li>
+              <li><button type="button" class="step" data-step="3"><time>03:00</time><span data-i18n="act2.s3">가장 깊은 밤</span></button></li>
+              <li><button type="button" class="step" data-step="4"><time>07:00</time><span data-i18n="act2.s4">만월의 아침</span></button></li>
+            </ol>
+          </div>
 
-      <div class="ritual-col">
-        <div class="rhythm-card" id="rhythmCard" aria-live="polite">
-          <p class="rc-time">22:00</p>
-          <h3 class="rc-title" data-i18n="act2.t0">달이 뜨는 시간</h3>
-          <p class="rc-desc" data-i18n="act2.d0">하루를 닫고, 밤의 리듬을 켭니다.</p>
-        </div>
-
-        <div class="story-block">
-          <p class="eyebrow reveal"><span data-i18n="act2.storyeyebrow">月律 — RHYTHM</span></p>
-          <p class="story-quote kinetic reveal" data-i18n="act2.quote">달은 모양이 바뀌지 않습니다.<br>빛이 닿는 자리가 옮겨 갈 뿐입니다.</p>
-          <p class="body reveal" data-i18n="act2.storybody">달이 차고 기울듯 피부도 제 주기를 따라 천천히 흐릅니다. 달율은 그 리듬에 조용히 박자를 맞춥니다. 신월의 검은 달과 만월의 하얀 달, 두 위상이 한 컬렉션에 담겼습니다.</p>
-          <ul class="facts">
-            <li class="reveal"><b>5.0<small>%</small></b><span data-i18n="act2.f1">HPR · 차세대 레티노이드</span></li>
-            <li class="reveal"><b>9<small>h</small></b><span data-i18n="act2.f2">22:00 — 07:00, 밤의 루틴</span></li>
-            <li class="reveal"><b>2<small>STEP</small></b><span data-i18n="act2.f3">세럼 다음 크림, 두 단계</span></li>
-          </ul>
+          <div class="ritual-col">
+            <div class="rhythm-card" id="rhythmCard" aria-live="polite">
+              <p class="rc-time">22:00</p>
+              <h3 class="rc-title" data-i18n="act2.t0">달이 뜨는 시간</h3>
+              <p class="rc-desc" data-i18n="act2.d0">하루를 닫고, 밤의 리듬을 켭니다.</p>
+            </div>
+            <p class="story-quote kinetic reveal" data-i18n="act2.quote">달은 모양이 바뀌지 않습니다.<br>빛이 닿는 자리가 옮겨 갈 뿐입니다.</p>
+          </div>
         </div>
       </div>
+    </div>
+
+    <div class="ritual-hold" aria-hidden="true"></div>
+  </section>
+
+  <!-- 밤의 리듬 · 서사 -->
+  <section class="act act-story" id="story">
+    <div class="story-block">
+      <p class="eyebrow reveal"><span data-i18n="act2.storyeyebrow">月律 — RHYTHM</span></p>
+      <p class="body reveal" data-i18n="act2.storybody">달이 차고 기울듯 피부도 제 주기를 따라 천천히 흐릅니다. 달율은 그 리듬에 조용히 박자를 맞춥니다. 신월의 검은 달과 만월의 하얀 달, 두 위상이 한 컬렉션에 담겼습니다.</p>
+      <ul class="facts">
+        <li class="reveal"><b>5.0<small>%</small></b><span data-i18n="act2.f1">HPR · 차세대 레티노이드</span></li>
+        <li class="reveal"><b>9<small>h</small></b><span data-i18n="act2.f2">22:00 — 07:00, 밤의 루틴</span></li>
+        <li class="reveal"><b>2<small>STEP</small></b><span data-i18n="act2.f3">세럼 다음 크림, 두 단계</span></li>
+      </ul>
     </div>
 
     <p class="marquee" aria-hidden="true"><span>BLACK MOON · WHITE MOON · FULL MOON · THE RHYTHM OF THE MOON ·&nbsp;</span><span>BLACK MOON · WHITE MOON · FULL MOON · THE RHYTHM OF THE MOON ·&nbsp;</span></p>
@@ -391,9 +400,9 @@ window.addEventListener('unhandledrejection', function (e) {
   </footer>
 </main>
 
-<script src="js/config.js?v=20261130g"></script>
-<script src="js/i18n.js?v=20261130g"></script>
-<script src="js/kinetic.js?v=20261130g"></script>
-<script type="module" src="js/main.js?v=20261130g"></script>
+<script src="js/config.js?v=20261130h"></script>
+<script src="js/i18n.js?v=20261130h"></script>
+<script src="js/kinetic.js?v=20261130h"></script>
+<script type="module" src="js/main.js?v=20261130h"></script>
 </body>
 </html>
