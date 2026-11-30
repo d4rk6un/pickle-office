@@ -22,7 +22,10 @@ function makeCanvas(w, h) {
 function moonTexture() {
   const c = makeCanvas(1024, 512);
   const g = c.getContext("2d");
-  g.fillStyle = "#d9dde6";
+  const base = g.createLinearGradient(0, 0, 0, 512);
+  base.addColorStop(0, "#dfe3ea");
+  base.addColorStop(1, "#c8cdd7");
+  g.fillStyle = base;
   g.fillRect(0, 0, 1024, 512);
 
   let seed = 8123;
@@ -31,31 +34,47 @@ function moonTexture() {
     return seed / 2147483647;
   };
 
-  for (let i = 0; i < 11; i++) {
+  /* 큰 바다(마리아) — 아주 옅은 얼룩 */
+  for (let i = 0; i < 9; i++) {
     const x = rnd() * 1024;
     const y = 60 + rnd() * 392;
-    const r = 40 + rnd() * 110;
+    const r = 90 + rnd() * 150;
     const grd = g.createRadialGradient(x, y, 0, x, y, r);
-    grd.addColorStop(0, "rgba(126,138,158,0.16)");
-    grd.addColorStop(1, "rgba(126,138,158,0)");
+    grd.addColorStop(0, "rgba(122,132,150,0.13)");
+    grd.addColorStop(0.6, "rgba(122,132,150,0.06)");
+    grd.addColorStop(1, "rgba(122,132,150,0)");
     g.fillStyle = grd;
     g.beginPath();
     g.arc(x, y, r, 0, TAU);
     g.fill();
   }
 
-  for (let i = 0; i < 220; i++) {
+  /* 크레이터 — 경계 없는 부드러운 음영만 */
+  for (let i = 0; i < 420; i++) {
     const x = rnd() * 1024;
     const y = rnd() * 512;
-    const r = 0.8 + Math.pow(rnd(), 2.4) * 13;
+    const r = 1.2 + Math.pow(rnd(), 2.6) * 16;
+    const dark = g.createRadialGradient(x, y, 0, x, y, r);
+    dark.addColorStop(0, "rgba(118,128,146," + (0.05 + rnd() * 0.07).toFixed(3) + ")");
+    dark.addColorStop(1, "rgba(118,128,146,0)");
+    g.fillStyle = dark;
     g.beginPath();
     g.arc(x, y, r, 0, TAU);
-    g.fillStyle = "rgba(150,160,178," + (0.05 + rnd() * 0.09) + ")";
     g.fill();
+
+    const lit = g.createRadialGradient(x - r * 0.25, y - r * 0.25, 0, x - r * 0.25, y - r * 0.25, r * 0.9);
+    lit.addColorStop(0, "rgba(255,255,255," + (0.04 + rnd() * 0.06).toFixed(3) + ")");
+    lit.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = lit;
     g.beginPath();
-    g.arc(x - r * 0.2, y - r * 0.2, r * 0.78, 0, TAU);
-    g.fillStyle = "rgba(255,255,255," + (0.04 + rnd() * 0.07) + ")";
+    g.arc(x - r * 0.25, y - r * 0.25, r * 0.9, 0, TAU);
     g.fill();
+  }
+
+  /* 미세 결 */
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = "rgba(255,255,255," + (0.01 + rnd() * 0.03).toFixed(3) + ")";
+    g.fillRect(rnd() * 1024, rnd() * 512, 1.2, 1.2);
   }
 
   const tex = new THREE.CanvasTexture(c);
@@ -276,6 +295,11 @@ export class DalyulScene {
     this.fillLight = new THREE.PointLight(0xdfe9ff, 8, 14, 2);
     this.fillLight.position.set(1.6, -1.4, 3.2);
     scene.add(this.fillLight);
+
+    /* 유리 표면의 세로 하이라이트 */
+    this.stripLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    this.stripLight.position.set(-2.6, 2.2, 5.4);
+    scene.add(this.stripLight);
 
     this.moonLight = new THREE.PointLight(0xbcd0ff, 14, 22, 2);
     this.moonLight.position.set(-2.4, 1.8, -6.4);
