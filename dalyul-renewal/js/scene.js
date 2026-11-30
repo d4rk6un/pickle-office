@@ -603,6 +603,7 @@ export class DalyulScene {
     this.clock = new THREE.Clock();
     this.frameTimes = [];
     this.qualityStep = 0;
+    this.renderScale = 1;
     this.resize();
     this.bind();
     this.setProduct("serum", true);
