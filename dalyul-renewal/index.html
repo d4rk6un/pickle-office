@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DALYUL 달율 — 달의 리듬으로, 다시 빛나다</title>
+<meta name="description" content="달율 DALYUL — 月律 THE RHYTHM OF THE MOON. 22:00 달이 뜨는 시간에 시작되는 두 단계의 밤 루틴. 검은 달의 세럼, 하얀 달의 크림.">
+<meta name="theme-color" content="#060708">
+<meta property="og:title" content="DALYUL 달율 — 달의 리듬으로, 다시 빛나다">
+<meta property="og:description" content="검은 달이 뜨고, 하얀 달이 포개지면, 하나의 만월이 됩니다. 두 단계의 밤 루틴, 달율.">
+<meta property="og:image" content="https://d4rk6un.github.io/pickle-office/dalyul-renewal/assets/set.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script>
+/* 진단용: 콘솔 에러를 조용히 모아 둡니다. (사용 화면에는 영향 없음) */
+window.__dalyulErrors = [];
+window.addEventListener('error', function (e) {
+  try { window.__dalyulErrors.push(String(e.message || e.error)); } catch (err) {}
+});
+window.addEventListener('unhandledrejection', function (e) {
+  try { window.__dalyulErrors.push('promise: ' + String(e.reason)); } catch (err) {}
+});
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">본문으로 바로가기</a>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="glFallback" class="gl-fallback" hidden aria-hidden="true">
+  <img src="assets/set.webp" alt="">
+</div>
+
+<div id="loader" class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-mark">DALYUL</span>
+    <span class="loader-bar"><i></i></span>
+    <span class="loader-word" data-i18n="loader.text">달이 뜨는 중</span>
+  </div>
+</div>
+
+<header class="head" id="head">
+  <a class="mark" href="#act1" aria-label="DALYUL">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1"/><path d="M14 2a12 12 0 0 0 0 24 12 12 0 0 1 0-24z" fill="currentColor" opacity=".9"/></svg>
+    <span>DALYUL</span>
+  </a>
+  <nav class="nav" aria-label="주요 섹션">
+    <a href="#act2" data-i18n="nav.ritual">밤의 아홉 시간</a>
+    <a href="#act3" data-i18n="nav.serum">세럼</a>
+    <a href="#act4" data-i18n="nav.cream">크림</a>
+    <a href="#act6" data-i18n="nav.moon">만월</a>
+  </nav>
+  <div class="head-tools">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="ko" class="on">KO</button>
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="ja">JA</button>
+    </div>
+    <button type="button" class="motion-btn" id="motionBtn" aria-pressed="true">
+      <span class="dot" aria-hidden="true"></span><span data-i18n="ui.motion">MOTION</span>
+    </button>
+  </div>
+</header>
+
+<!-- 밤의 시계 · 좌측 궤도 레일 -->
+<div class="rail" id="rail" aria-hidden="true">
+  <span class="rail-time" data-rail="start">22:00</span>
+  <span class="rail-track"><i class="rail-dot" id="railDot"></i></span>
+  <span class="rail-time" data-rail="end">07:00</span>
+  <span class="rail-clock" id="railClock">22:00</span>
+</div>
+
+<main id="main">
+
+  <!-- ============ ACT 1 · 달의 리듬으로 ============ -->
+  <section class="act act-hero" id="act1" data-stage="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal"><span data-i18n="act1.eyebrow">月律 — RHYTHM</span></p>
+      <h1 class="hero-title kinetic reveal" id="heroTitle" data-i18n="act1.title">달의 리듬으로, 다시 빛나다</h1>
+      <p class="hero-lede reveal" data-i18n="act1.sub">22:00, 달이 뜨는 시간에 시작되는 두 단계의 밤 루틴.</p>
+
+      <div class="hero-cta reveal">
+        <a class="btn btn-solid" href="#act2"><span data-i18n="act1.cta1">밤의 아홉 시간</span><i aria-hidden="true">→</i></a>
+        <a class="btn btn-ghost" href="#act3"><span data-i18n="act1.cta2">제품 보기</span></a>
+      </div>
+
+      <div class="switcher reveal" role="group" aria-label="제품 전환">
+        <button type="button" class="sw on" data-product="serum">
+          <span class="sw-step">STEP 01</span>
+          <span class="sw-name" data-i18n="p.serum.name">달빛 세럼</span>
+        </button>
+        <button type="button" class="sw" data-product="cream">
+          <span class="sw-step">STEP 02</span>
+          <span class="sw-name" data-i18n="p.cream.name">은하수 크림</span>
+        </button>
+        <button type="button" class="sw" data-product="duo">
+          <span class="sw-step" data-i18n="p.duo.step">SET</span>
+          <span class="sw-name" data-i18n="p.duo.name">만월 세트</span>
+        </button>
+      </div>
+
+      <div class="hero-spec" id="heroSpec" aria-live="polite">
+        <span class="hs-step">STEP 01</span>
+        <span class="hs-name">NIGHT SERUM</span>
+        <span class="hs-sub">DALYUL Night Firming Serum</span>
+        <span class="hs-vol">30 mL</span>
+      </div>
+
+      <p class="hero-micro reveal" id="phaseChip">
+        <span class="chip-dot" aria-hidden="true"></span>
+        <span id="phaseText">2026.11.30 · 하현달</span>
+      </p>
+    </div>
+
+    <div class="hero-side" aria-hidden="true">
+      <span>22:00 — 07:00</span>
+      <span class="rule"></span>
+      <span>SEOUL · KR</span>
+    </div>
+
+    <a class="scroll-cue" href="#act2">
+      <span data-i18n="ui.scroll">SCROLL</span>
+      <i aria-hidden="true"></i>
+    </a>
+    <p class="drag-hint" data-i18n="ui.drag">끌어서 돌려 보세요</p>
+  </section>
+
+  <!-- ============ ACT 2 · 밤의 아홉 시간 ============ -->
+  <section class="act act-ritual" id="act2" data-stage="ritual">
+    <header class="sec-head">
+      <p class="eyebrow reveal"><span data-i18n="act2.eyebrow">THE NINE HOURS</span></p>
+      <h2 class="h2 kinetic reveal" data-i18n="act2.title">밤의 아홉 시간</h2>
+      <p class="body wide reveal" data-i18n="act2.sub">22:00 달이 뜨고, 03:00 가장 깊은 밤, 07:00 만월의 아침. 피부는 그 사이에 조용히 다음 날을 준비합니다.</p>
+    </header>
+
+    <div class="ritual-grid">
+      <div class="phase-col">
+        <div class="phase" id="phase" aria-hidden="true"><span class="phase-lit"></span><span class="phase-shadow"></span></div>
+        <p class="phase-label"><span id="clockBig">22:00</span><small data-i18n="act2.clocknote">지금의 밤</small></p>
+        <ol class="track" id="track">
+          <li><button type="button" class="step on" data-step="0"><time>22:00</time><span data-i18n="act2.s0">달이 뜨는 시간</span></button></li>
+          <li><button type="button" class="step" data-step="1"><time>22:05</time><span data-i18n="act2.s1">달빛 세럼</span></button></li>
+          <li><button type="button" class="step" data-step="2"><time>22:10</time><span data-i18n="act2.s2">은하수 크림</span></button></li>
+          <li><button type="button" class="step" data-step="3"><time>03:00</time><span data-i18n="act2.s3">가장 깊은 밤</span></button></li>
+          <li><button type="button" class="step" data-step="4"><time>07:00</time><span data-i18n="act2.s4">만월의 아침</span></button></li>
+        </ol>
+      </div>
+
+      <div class="ritual-col">
+        <div class="rhythm-card" id="rhythmCard" aria-live="polite">
+          <p class="rc-time">22:00</p>
+          <h3 class="rc-title" data-i18n="act2.t0">달이 뜨는 시간</h3>
+          <p class="rc-desc" data-i18n="act2.d0">하루를 닫고, 밤의 리듬을 켭니다.</p>
+        </div>
+
+        <div class="story-block">
+          <p class="eyebrow reveal"><span data-i18n="act2.storyeyebrow">月律 — RHYTHM</span></p>
+          <p class="story-quote kinetic reveal" data-i18n="act2.quote">달은 모양이 바뀌지 않습니다.<br>빛이 닿는 자리가 옮겨 갈 뿐입니다.</p>
+          <p class="body reveal" data-i18n="act2.storybody">달이 차고 기울듯 피부도 제 주기를 따라 천천히 흐릅니다. 달율은 그 리듬에 조용히 박자를 맞춥니다. 신월의 검은 달과 만월의 하얀 달, 두 위상이 한 컬렉션에 담겼습니다.</p>
+          <ul class="facts">
+            <li class="reveal"><b>5.0<small>%</small></b><span data-i18n="act2.f1">HPR · 차세대 레티노이드</span></li>
+            <li class="reveal"><b>9<small>h</small></b><span data-i18n="act2.f2">22:00 — 07:00, 밤의 루틴</span></li>
+            <li class="reveal"><b>2<small>STEP</small></b><span data-i18n="act2.f3">세럼 다음 크림, 두 단계</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="marquee" aria-hidden="true"><span>BLACK MOON · WHITE MOON · FULL MOON · THE RHYTHM OF THE MOON ·&nbsp;</span><span>BLACK MOON · WHITE MOON · FULL MOON · THE RHYTHM OF THE MOON ·&nbsp;</span></p>
+  </section>
+
+  <!-- ============ ACT 3 · 검은 달, 한 방울 ============ -->
+  <section class="act act-serum" id="act3">
+    <header class="sec-head">
+      <p class="eyebrow reveal"><span data-i18n="act3.eyebrow">STEP 01 · BLACK MOON</span></p>
+      <h2 class="h2 kinetic reveal" data-i18n="act3.title">검은 달, 한 방울</h2>
+      <p class="body wide reveal" data-i18n="act3.sub">밤하늘처럼 검고, 가볍게 스며듭니다. HPR과 흑삼 PDRN을 밤의 리듬에 맞춰.</p>
+    </header>
+
+    <article class="prod" data-prod="serum" data-stage="serum">
+      <div class="prod-media">
+        <img src="assets/serum.webp" alt="달빛 세럼" width="1200" height="1500" loading="lazy">
+        <span class="prod-glow" aria-hidden="true"></span>
+      </div>
+      <div class="prod-body">
+        <p class="prod-step">STEP 01 · <span data-i18n="p.serum.en">NIGHT SERUM</span> <em class="prod-code">DALYUL SERUM 01</em></p>
+        <h3 class="prod-name" data-i18n="p.serum.name">달빛 세럼</h3>
+        <p class="prod-sub">DALYUL Night Firming Serum</p>
+        <p class="prod-desc" data-i18n="act3.desc">밤의 첫 단계는 세럼 한 방울로 엽니다. 검은 유리병의 구(球) 캡을 돌려 열면, 가벼운 제형이 밤의 리듬을 따라 스며듭니다.</p>
+        <dl class="prod-spec">
+          <div><dt data-i18n="p.volume">용량</dt><dd>30 mL / 1.01 fl. oz.</dd></div>
+          <div><dt data-i18n="p.usage">사용</dt><dd data-i18n="act3.usage">밤에만 사용합니다 · 세안 후 첫 단계</dd></div>
+          <div><dt data-i18n="p.key">핵심</dt><dd>HPR 5.0% · 흑삼 PDRN · NMN</dd></div>
+        </dl>
+        <p class="prod-micro" data-i18n="act3.micro">세럼 → 3분 → 크림</p>
+        <div class="prod-actions">
+          <button type="button" class="btn btn-line" data-view="serum"><span data-i18n="p.view3d">3D로 보기</span><i aria-hidden="true">↗</i></button>
+          <figure class="prod-thumb"><img src="assets/serum.webp" alt="달빛 세럼 실물" width="1200" height="1500" loading="lazy"><figcaption data-i18n="p.real">실물</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <div class="ing-block" id="ingredients" data-stage="ingredients">
+      <header class="sec-head tight">
+        <p class="eyebrow reveal"><span data-i18n="ing.eyebrow">다섯 개의 궤도 · INGREDIENT ORBIT</span></p>
+        <h3 class="h3 kinetic reveal" data-i18n="ing.title">달의 궤도를 도는 다섯 가지</h3>
+        <p class="body reveal" data-i18n="ing.lede">세럼 한 병에 담은 다섯 성분. 궤도를 눌러 하나씩 확인해 보세요.</p>
+      </header>
+
+      <div class="ing-stage">
+        <div class="ing-ring" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="ing-list" id="ingList">
+          <li><button type="button" class="ing" data-ing="hpr">
+            <span class="ing-idx">01</span>
+            <span class="ing-name">HPR <b>5.0%</b></span>
+            <span class="ing-full">Hydroxypinacolone Retinoate</span>
+          </button></li>
+          <li><button type="button" class="ing" data-ing="pdrn">
+            <span class="ing-idx">02</span>
+            <span class="ing-name">Black Ginseng <b>PDRN</b></span>
+            <span class="ing-full">Phyto Black Ginseng PDRN</span>
+          </button></li>
+          <li><button type="button" class="ing" data-ing="nia">
+            <span class="ing-idx">03</span>
+            <span class="ing-name">Niacinamide <b>2.0%</b></span>
+            <span class="ing-full">Vitamin B3</span>
+          </button></li>
+          <li><button type="button" class="ing" data-ing="ado">
+            <span class="ing-idx">04</span>
+            <span class="ing-name">Adenosine <b>0.04%</b></span>
+            <span class="ing-full">Adenosine</span>
+          </button></li>
+          <li><button type="button" class="ing" data-ing="nmn">
+            <span class="ing-idx">05</span>
+            <span class="ing-name">NMN</span>
+            <span class="ing-full">Nicotinamide Mononucleotide</span>
+          </button></li>
+        </ul>
+        <div class="ing-card" id="ingCard" aria-live="polite">
+          <p class="ing-card-k">01 — HPR 5.0%</p>
+          <p class="ing-card-t" data-i18n="ing.hpr.t">가장 빠른 밤의 리듬</p>
+          <p class="ing-card-d" data-i18n="ing.hpr.d">레티노이드 계열의 HPR을 5.0%. 밤 동안 피부 결을 다듬는 첫 단계입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 4 · 하얀 달, 한 겹 ============ -->
+  <section class="act act-cream" id="act4">
+    <header class="sec-head">
+      <p class="eyebrow reveal"><span data-i18n="act4.eyebrow">STEP 02 · WHITE MOON</span></p>
+      <h2 class="h2 kinetic reveal" data-i18n="act4.title">하얀 달, 한 겹</h2>
+      <p class="body wide reveal" data-i18n="act4.sub">세럼 위에 은하수 한 겹. 밤새 마르지 않고, 아침엔 은은한 윤광만 남깁니다.</p>
+    </header>
+
+    <article class="prod prod-alt" data-prod="cream" data-stage="cream">
+      <div class="prod-media">
+        <img src="assets/cream.webp" alt="은하수 크림" width="1200" height="1500" loading="lazy">
+        <span class="prod-glow" aria-hidden="true"></span>
+      </div>
+      <div class="prod-body">
+        <p class="prod-step">STEP 02 · <span data-i18n="p.cream.en">DAILY CREAM</span> <em class="prod-code">DALYUL CREAM 02</em></p>
+        <h3 class="prod-name" data-i18n="p.cream.name">은하수 크림</h3>
+        <p class="prod-sub">DALYUL Milky Glow Daily Cream</p>
+        <p class="prod-desc" data-i18n="act4.desc">하얀 도자기 병에 담은 한 겹. 세럼이 스민 뒤 얇게 펴 발리며, 아침까지 보습의 막을 남깁니다.</p>
+        <dl class="prod-spec">
+          <div><dt data-i18n="p.volume">용량</dt><dd>50 mL / 1.69 fl. oz.</dd></div>
+          <div><dt data-i18n="p.usage">사용</dt><dd data-i18n="act4.usage">세럼 다음, 밤의 마지막 단계</dd></div>
+          <div><dt data-i18n="p.key">핵심</dt><dd data-i18n="act4.key">보습 · 윤광 레이어링 · 달빛향</dd></div>
+        </dl>
+        <p class="prod-micro" data-i18n="act4.micro">50 mL · 세럼 다음 단계</p>
+        <div class="prod-actions">
+          <button type="button" class="btn btn-line" data-view="cream"><span data-i18n="p.view3d">3D로 보기</span><i aria-hidden="true">↗</i></button>
+          <figure class="prod-thumb"><img src="assets/cream.webp" alt="은하수 크림 실물" width="1200" height="1500" loading="lazy"><figcaption data-i18n="p.real">실물</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <div class="s-tex" id="texture" data-stage="texture">
+      <figure class="tex-fig">
+        <img src="assets/creamtex.webp" alt="은하수 크림의 제형" width="1920" height="1080" loading="lazy" id="texImg">
+        <figcaption data-i18n="tex.cap">AI로 생성한 연출 이미지입니다</figcaption>
+      </figure>
+      <div class="tex-copy">
+        <p class="eyebrow reveal"><span data-i18n="tex.eyebrow">제형 · TEXTURE</span></p>
+        <h2 class="h2 kinetic reveal light" data-i18n="tex.title">희고, 윤이 흐르는<br>제형</h2>
+        <p class="body light reveal" data-i18n="tex.body">세럼 위에 한 겹. 크림은 가볍게 펴 발리고, 아침까지 얇은 윤광 막을 남깁니다.</p>
+        <div class="scent reveal">
+          <p class="scent-k" data-i18n="tex.scentk">달빛향</p>
+          <p class="scent-d" data-i18n="tex.scentd">차갑고 보송한, 달빛 같은 향. 세럼과 크림에 같은 향을 담았습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 5 · 두 개의 달, 하나의 만월 ============ -->
+  <section class="act act-dual" id="act5" data-stage="dual">
+    <header class="sec-head">
+      <p class="eyebrow reveal"><span data-i18n="act5.eyebrow">TWO MOONS · ONE FULL MOON</span></p>
+      <h2 class="h2 kinetic reveal" data-i18n="act5.title">두 개의 달, 하나의 만월</h2>
+      <p class="body wide reveal" data-i18n="act5.sub">검은 달이 뜨고, 하얀 달이 포개지면. 따로, 그러나 같은 향으로 완성되는 하나의 밤.</p>
+    </header>
+
+    <div class="duo-block reveal">
+      <div class="duo-media"><img src="assets/set.webp" alt="만월 세트" width="2400" height="1500" loading="lazy"></div>
+      <div class="duo-body">
+        <p class="eyebrow">STEP 01 + 02</p>
+        <h3 data-i18n="act5.duotitle">검은 달이 뜨고, 하얀 달이 포개지면</h3>
+        <p data-i18n="act5.duodesc">세럼이 먼저 스며들고, 크림이 그 위를 덮습니다. 두 위상이 겹쳐 하나의 만월이 되는 밤.</p>
+        <p class="duo-micro" data-i18n="act5.micro">22:05 세럼 → 3분 → 22:10 크림 · 같은 향, 두 개의 질감</p>
+        <div class="duo-specs">
+          <div>
+            <span class="ds-k">STEP 01</span>
+            <b data-i18n="p.serum.name">달빛 세럼</b>
+            <span>30 mL · DALYUL Night Firming Serum</span>
+          </div>
+          <div>
+            <span class="ds-k">STEP 02</span>
+            <b data-i18n="p.cream.name">은하수 크림</b>
+            <span>50 mL · DALYUL Milky Glow Daily Cream</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost light" data-view="duo"><span data-i18n="p.view3d">3D로 보기</span><i aria-hidden="true">↗</i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 6 · 곧, 만월이 뜹니다 ============ -->
+  <section class="act act-close" id="act6" data-stage="close">
+    <div class="close-inner">
+      <p class="eyebrow reveal"><span id="closePhase">하현달 · LAST QUARTER</span></p>
+      <h2 class="h2 kinetic reveal close-title" data-i18n="act6.title">곧, 만월이 뜹니다</h2>
+      <p class="body reveal" data-i18n="act6.sub">만월이 뜨는 밤, 가장 먼저 알려드립니다. 한 통의 메일이면 충분합니다.</p>
+
+      <form class="notify reveal" id="notify" novalidate>
+        <label class="sr-only" for="notifyEmail" data-i18n="act6.emailLabel">이메일 주소</label>
+        <input id="notifyEmail" type="email" name="email" autocomplete="email" placeholder="이메일 주소" data-i18n-ph="act6.emailPh">
+        <button type="submit" class="btn btn-solid"><span data-i18n="act6.notify">만월 출시 알림 신청</span></button>
+      </form>
+      <p class="notify-msg" id="notifyMsg" role="status" aria-live="polite"></p>
+      <p class="micro" data-i18n="act6.micro">미리보기 화면입니다 — 입력한 이메일은 저장되지 않습니다.</p>
+    </div>
+
+    <p class="close-moon" aria-hidden="true"></p>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" id="foot">
+    <div class="foot-top">
+      <p class="foot-mark">DALYUL</p>
+      <p class="foot-tag" data-i18n="foot.tag">오늘도, 달의 리듬으로.</p>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <p class="foot-k" data-i18n="foot.company">사업자 정보</p>
+        <p class="foot-line">상호 <b>달율(DALYUL)</b> · 대표 <b>김은정</b></p>
+        <p class="foot-line">사업자등록번호 763-44-01292</p>
+        <p class="foot-line">경기도 안양시 동안구 시민대로327번길 11-41,<br>3층 동안청년오피스 4010호</p>
+        <p class="foot-line foot-note" data-i18n="foot.credit">제품 이미지 및 연출 이미지: AI 생성·편집. 달 이미지: 절차적 렌더링.</p>
+      </div>
+      <div>
+        <p class="foot-k" data-i18n="foot.menu">메뉴</p>
+        <p class="foot-line"><a href="#act2" data-i18n="nav.ritual">밤의 아홉 시간</a></p>
+        <p class="foot-line"><a href="#act3" data-i18n="nav.serum">세럼</a></p>
+        <p class="foot-line"><a href="#act4" data-i18n="nav.cream">크림</a></p>
+        <p class="foot-line"><a href="#act5" data-i18n="act5.shorttitle">만월 세트</a></p>
+      </div>
+      <div>
+        <p class="foot-k">LANGUAGE</p>
+        <p class="foot-line lang-foot">
+          <button type="button" data-lang-btn="ko">한국어</button>
+          <button type="button" data-lang-btn="en">English</button>
+          <button type="button" data-lang-btn="ja">日本語</button>
+        </p>
+        <p class="foot-k" style="margin-top:1.4rem">MOTION</p>
+        <p class="foot-line"><button type="button" id="motionBtn2" class="foot-motion" data-i18n="ui.motionOn">모션 켜짐</button></p>
+      </div>
+    </div>
+    <p class="foot-copy">© 2026 DALYUL. <span data-i18n="foot.rights">모든 권리 보유.</span></p>
+  </footer>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/kinetic.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
