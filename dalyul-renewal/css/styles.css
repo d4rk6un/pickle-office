@@ -1229,7 +1229,7 @@ main { position: relative; z-index: 2; }
   .hero-spec, .hero-micro { display: none; }
   .hero-title { font-size: clamp(2rem, 9.8vw, 2.7rem); margin-bottom: 1rem; }
   .act-hero::before {
-    background: linear-gradient(to bottom, rgba(6, 7, 8, 0.2) 0%, rgba(6, 7, 8, 0.55) 45%, rgba(6, 7, 8, 0.88) 78%, rgba(6, 7, 8, 0.4) 100%);
+    background: linear-gradient(to bottom, rgba(6, 7, 8, 0.18) 0%, rgba(6, 7, 8, 0.4) 42%, rgba(6, 7, 8, 0.55) 72%, rgba(6, 7, 8, 0.2) 100%);
   }
   .facts { gap: 0.8rem; }
   .duo-body { margin-top: -20%; }
