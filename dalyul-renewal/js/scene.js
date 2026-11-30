@@ -310,7 +310,7 @@ export class DalyulScene {
     this.moonRig.position.set(-2.9, 1.5, -9.4);
     scene.add(this.moonRig);
 
-    const moonGeo = new THREE.SphereGeometry(1, 96, 72);
+    const moonGeo = new THREE.SphereGeometry(1, 64, 48);
     this.moonUniforms = {
       map: { value: moonTexture() },
       glow: { value: new THREE.Color(0xb9c9ea) }
@@ -492,15 +492,12 @@ export class DalyulScene {
     this.droplet = new THREE.Mesh(
       new THREE.SphereGeometry(1, 24, 18),
       new THREE.MeshPhysicalMaterial({
-        color: 0x1a1108,
-        roughness: 0.04,
-        metalness: 0,
-        transmission: this.mobile ? 0 : 0.6,
-        ior: 1.34,
-        thickness: 0.4,
-        attenuationColor: new THREE.Color(0x2a1e14),
-        attenuationDistance: 0.3,
-        envMapIntensity: 1.2
+        color: 0x241609,
+        roughness: 0.03,
+        metalness: 0.2,
+        clearcoat: 1,
+        clearcoatRoughness: 0.05,
+        envMapIntensity: 1.3
       })
     );
     this.droplet.visible = false;
@@ -729,30 +726,27 @@ export class DalyulScene {
       new THREE.Vector2(r * 0.34, top + 0.12),
       new THREE.Vector2(0.001, top + 0.12)
     ];
-    const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 96), bodyMat);
+    const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), bodyMat);
     group.add(body);
 
     if (o.glass) {
       /* 세럼 액체 — 유리에 색을 입히지 않고 액체가 스스로 색을 갖습니다 */
       const liquid = new THREE.Mesh(
-        new THREE.CylinderGeometry(r * 0.88, r * 0.88, h * 0.78, 48),
+        new THREE.CylinderGeometry(r * 0.88, r * 0.88, h * 0.78, 32),
         new THREE.MeshPhysicalMaterial({
-          color: 0x140d09,
-          roughness: 0.08,
-          metalness: 0,
-          transmission: this.mobile ? 0 : 0.85,
-          ior: 1.34,
-          thickness: 0.6,
-          attenuationColor: new THREE.Color(0x2a1e14),
-          attenuationDistance: 0.35,
-          envMapIntensity: 0.9
+          color: 0x160f0a,
+          roughness: 0.06,
+          metalness: 0.15,
+          clearcoat: 1,
+          clearcoatRoughness: 0.08,
+          envMapIntensity: 1.1
         })
       );
       liquid.position.y = bottom + h * 0.4;
       group.add(liquid);
     }
 
-    const sphere = new THREE.Mesh(new THREE.SphereGeometry(o.sphereRadius, 64, 48), bodyMat);
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(o.sphereRadius, 44, 32), bodyMat);
     sphere.position.y = top + 0.14 + o.sphereRadius * 0.96;
     group.add(sphere);
     group.userData.cap = sphere;
@@ -772,7 +766,7 @@ export class DalyulScene {
       envMapIntensity: 1.4
     });
 
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.16, r * 1.16, 0.026, 80), metalMat);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.16, r * 1.16, 0.026, 56), metalMat);
     disc.position.y = bottom - 0.014;
     group.add(disc);
 
