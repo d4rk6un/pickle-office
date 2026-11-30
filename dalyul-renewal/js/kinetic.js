@@ -19,7 +19,7 @@
       this.stage = "hero";
       this.progress = 0;
       this.raf = null;
-      this.listeners = { stage: [], velocity: [] };
+      this.listeners = { stage: [], scroll: [], velocity: [] };
       this.textureImg = document.getElementById("texImg");
       this.head = document.getElementById("head");
       this.navLinks = Array.from(document.querySelectorAll(".nav a"));
@@ -131,8 +131,11 @@
           if (rect.height < bestHeight) {
             bestHeight = rect.height;
             active = el.getAttribute("data-stage");
-            const span = Math.max(1, rect.height);
-            progress = clamp((centre - rect.top) / span, 0, 1);
+            if (rect.height > window.innerHeight) {
+              progress = clamp(-rect.top / Math.max(1, rect.height - window.innerHeight), 0, 1);
+            } else {
+              progress = clamp((centre - rect.top) / Math.max(1, rect.height), 0, 1);
+            }
           }
         }
       }
